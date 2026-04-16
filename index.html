@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curated database of grants and funding for independent media in Eastern Europe, Caucasus, and Central Asia. By Jnomics Media.">
+  <title>Grant Finder — Jnomics Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f5f3ef;
+      --surface:   #ffffff;
+      --border:    #e4e0d8;
+      --border-md: #d0cbc0;
+      --text:      #1c1a17;
+      --muted:     #6b6560;
+      --dim:       #a09890;
+      --amber:     #b07830;
+      --amber-bg:  #fdf6ec;
+      --amber-bd:  #e8c990;
+      --amber-tx:  #8a5c1a;
+      --info-bg:   #eff5ff;
+      --info-bd:   #bdd0f5;
+      --info-tx:   #2a5cb8;
+      --succ-bg:   #edfaf3;
+      --succ-bd:   #a8dfc0;
+      --succ-tx:   #1a7a48;
+      --warn-bg:   #fffaeb;
+      --warn-bd:   #f0d080;
+      --warn-tx:   #8a6010;
+      --dang-bg:   #fff0ef;
+      --dang-bd:   #f0b0a8;
+      --dang-tx:   #a02820;
+      --gray-bg:   #f0eee8;
+      --gray-bd:   #d8d4cc;
+      --gray-tx:   #5a5650;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .logo-sep { color: var(--dim); font-size: 14px; }
+    .logo-tool { font-size: 13px; color: var(--muted); font-weight: 400; }
+    .header-meta { font-size: 12px; color: var(--dim); text-align: right; line-height: 1.4; }
+    .header-meta strong { color: var(--muted); font-weight: 500; }
+
+    /* ─── MAIN ─── */
+    main { max-width: 1180px; margin: 0 auto; padding: 2rem; }
+
+    /* ─── SEARCH ROW ─── */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 9px 14px;
+      border: 1px solid var(--border-md);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus { border-color: var(--amber); }
+    input[type="text"]::placeholder { color: var(--dim); }
+    select {
+      padding: 9px 12px;
+      border: 1px solid var(--border-md);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* ─── FILTER SECTIONS ─── */
+    .filter-block { margin-bottom: 1rem; }
+    .filter-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin-bottom: 6px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--border-md); color: var(--text); }
+    .chip.active {
+      border-color: var(--amber-bd);
+      background: var(--amber-bg);
+      color: var(--amber-tx);
+      font-weight: 500;
+    }
+    .filters-row {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .filters-row .filter-block { margin-bottom: 0; }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .stats-bar span { font-size: 13px; color: var(--muted); }
+    .clear-btn {
+      font-size: 12px;
+      color: var(--amber);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 500;
+      display: none;
+    }
+    .clear-btn:hover { text-decoration: underline; }
+
+    /* ─── LOADING ─── */
+    .loading {
+      text-align: center;
+      padding: 4rem;
+      color: var(--dim);
+      font-size: 14px;
+    }
+    .loading::after {
+      content: '';
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border-md);
+      border-top-color: var(--amber);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── CARD GRID ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      border-color: var(--border-md);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .card-ac { font-size: 11px; color: var(--dim); margin-top: 2px; }
+    .funding-row {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      border-radius: 7px;
+      padding: 7px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .funding-amount { color: var(--amber-tx); font-size: 13px; font-weight: 500; }
+    .deadline { font-size: 11px; font-weight: 500; }
+    .deadline.rolling { color: var(--succ-tx); }
+    .deadline.other { color: var(--muted); }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .r-tag {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      background: var(--gray-bg);
+      color: var(--gray-tx);
+      border: 1px solid var(--gray-bd);
+    }
+    .f-tag {
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      background: var(--bg);
+      color: var(--dim);
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .details-link { font-size: 12px; color: var(--dim); }
+    .card:hover .details-link { color: var(--amber); }
+
+    /* ─── EMPTY STATE ─── */
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--dim);
+    }
+    .empty p { margin-bottom: 0.75rem; }
+    .empty button {
+      font-size: 13px;
+      color: var(--amber);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
+    /* ─── DETAIL VIEW ─── */
+    #detail-view { display: none; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 1.25rem;
+      padding: 0;
+    }
+    .back-btn:hover { color: var(--text); }
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .detail-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .detail-ac { font-size: 13px; color: var(--dim); }
+    .detail-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .metric {
+      border-radius: 9px;
+      padding: 14px 18px;
+    }
+    .metric-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      margin-bottom: 5px;
+    }
+    .metric-value { font-size: 17px; font-weight: 500; }
+    .metric.funding { background: var(--amber-bg); border: 1px solid var(--amber-bd); }
+    .metric.funding .metric-label { color: var(--amber-tx); }
+    .metric.funding .metric-value { color: var(--amber-tx); }
+    .metric.deadline-m { background: var(--gray-bg); border: 1px solid var(--gray-bd); }
+    .metric.deadline-m .metric-label { color: var(--dim); }
+    .metric.deadline-m .metric-value { font-size: 15px; }
+    .detail-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .detail-section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+    .detail-section .tags-row { gap: 4px; }
+    .notes-list {
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .notes-list li { font-size: 13px; color: var(--muted); }
+    .detail-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .difficulty-row { display: flex; align-items: center; gap: 8px; }
+    .difficulty-label { font-size: 12px; color: var(--dim); }
+    .difficulty-badge {
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .visit-link {
+      font-size: 13px;
+      color: var(--info-tx);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .visit-link:hover { text-decoration: underline; }
+
+    /* ─── TYPE BADGE ─── */
+    .type-badge {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: var(--dim);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+    footer a { color: var(--amber); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .last-checked { font-size: 11px; color: var(--dim); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      main { padding: 1.25rem; }
+      .header-meta { display: none; }
+      .detail-metrics { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .filters-row { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="https://www.jnomics.media">
+      <span class="logo-name">Jnomics</span>
+      <span class="logo-sep">/</span>
+      <span class="logo-tool">Grant Finder</span>
+    </a>
+    <div class="header-meta">
+      <strong>Eastern Europe · Caucasus · Central Asia</strong><br>
+      Curated media funding database
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="search-row">
+    <input type="text" id="srch" placeholder="Search by name, focus area, or keyword…">
+    <select id="srt">
+      <option value="default">Sort: default</option>
+      <option value="name">A – Z</option>
+      <option value="large">Largest grants first</option>
+      <option value="rolling">Rolling deadlines first</option>
+    </select>
+  </div>
+
+  <div class="filter-block">
+    <div class="filter-label">REGION</div>
+    <div class="chip-row" id="rchips"></div>
+  </div>
+
+  <div class="filters-row">
+    <div class="filter-block" style="flex:1;min-width:220px">
+      <div class="filter-label">FUNDER TYPE</div>
+      <div class="chip-row" id="tchips"></div>
+    </div>
+    <div class="filter-block">
+      <div class="filter-label">GRANT SIZE</div>
+      <div class="chip-row" id="schips"></div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <span id="clbl">Loading…</span>
+    <button class="clear-btn" id="cbtn" onclick="clearAll()">Clear all filters</button>
+  </div>
+
+  <div id="grid-wrap">
+    <div class="loading" id="loading-state">Loading funders</div>
+    <div class="grid" id="cgrid" style="display:none"></div>
+  </div>
+
+  <div id="detail-view"></div>
+
+</main>
+
+<footer>
+  <p>
+    Maintained by <a href="https://www.jnomics.media" target="_blank">Jnomics Media</a> ·
+    Database updated monthly by AI · <span id="last-checked-footer"></span>
+  </p>
+  <p style="margin-top:4px">Working with independent media in 26 countries across Europe, the Caucasus and Central Asia</p>
+</footer>
+
+<script>
+const REGS = ["Eastern Europe","Caucasus","Central Asia","Western Balkans","Pan-European"];
+const TYPES = ["Public Foundation","Private Foundation","Government","Corporate","NGO / Implementer","Impact Investment","EU Consortium","NGO"];
+const SZOPS = [["small","Small  (< €50K)"],["medium","Medium  (€50K – €200K)"],["large","Large  (> €200K)"]];
+
+const TS = {
+  "Public Foundation":  {bg:"var(--info-bg)",  tx:"var(--info-tx)",  bd:"var(--info-bd)"},
+  "Private Foundation": {bg:"var(--gray-bg)",  tx:"var(--gray-tx)",  bd:"var(--gray-bd)"},
+  "Government":         {bg:"var(--info-bg)",  tx:"var(--info-tx)",  bd:"var(--info-bd)"},
+  "Corporate":          {bg:"var(--warn-bg)",  tx:"var(--warn-tx)",  bd:"var(--warn-bd)"},
+  "NGO / Implementer":  {bg:"var(--succ-bg)",  tx:"var(--succ-tx)",  bd:"var(--succ-bd)"},
+  "NGO":                {bg:"var(--succ-bg)",  tx:"var(--succ-tx)",  bd:"var(--succ-bd)"},
+  "Impact Investment":  {bg:"var(--amber-bg)", tx:"var(--amber-tx)", bd:"var(--amber-bd)"},
+  "EU Consortium":      {bg:"var(--info-bg)",  tx:"var(--info-tx)",  bd:"var(--info-bd)"},
+};
+
+const DS = {
+  Low:    {bg:"var(--succ-bg)", tx:"var(--succ-tx)"},
+  Medium: {bg:"var(--warn-bg)", tx:"var(--warn-tx)"},
+  High:   {bg:"var(--dang-bg)", tx:"var(--dang-tx)"},
+};
+
+let G = [];
+let s = {search:"", regs:new Set(), types:new Set(), sizes:new Set(), sel:null};
+
+// ── Fetch data ──────────────────────────────────────────────────────────────
+fetch('./grants.json')
+  .then(r => { if (!r.ok) throw new Error('Network error'); return r.json(); })
+  .then(data => {
+    G = data;
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('cgrid').style.display = 'grid';
+    // Show last checked date from first grant
+    if (G.length > 0 && G[0].lastChecked) {
+      const d = new Date(G[0].lastChecked);
+      const fmt = d.toLocaleDateString('en-GB', {month:'long', year:'numeric'});
+      document.getElementById('last-checked-footer').textContent = 'Last updated ' + fmt;
+    }
+    render();
+  })
+  .catch(err => {
+    document.getElementById('loading-state').textContent = 'Could not load grants data. Please refresh.';
+    document.getElementById('loading-state').style.cssText = 'text-align:center;padding:4rem;color:#a02820';
+    console.error(err);
+  });
+
+// ── Chips ───────────────────────────────────────────────────────────────────
+function chips(id, opts, set) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  opts.forEach(o => {
+    const k = Array.isArray(o) ? o[0] : o;
+    const l = Array.isArray(o) ? o[1] : o;
+    const b = document.createElement('button');
+    b.className = 'chip' + (set.has(k) ? ' active' : '');
+    b.textContent = l;
+    b.onclick = () => { set.has(k) ? set.delete(k) : set.add(k); render(); };
+    el.appendChild(b);
+  });
+}
+
+// ── Filter + sort ───────────────────────────────────────────────────────────
+function getFiltered() {
+  const q = s.search.toLowerCase();
+  let res = G.filter(g => {
+    if (q && ![g.name, g.ac, g.desc, ...(g.fc||[])].join(' ').toLowerCase().includes(q)) return false;
+    if (s.regs.size  && !(g.reg||[]).some(r => s.regs.has(r)))  return false;
+    if (s.types.size && !s.types.has(g.type))                    return false;
+    if (s.sizes.size && !s.sizes.has(g.sz))                      return false;
+    return true;
+  });
+  const sv = document.getElementById('srt').value;
+  if (sv === 'name')    res.sort((a,b) => a.name.localeCompare(b.name));
+  if (sv === 'large')   res.sort((a,b) => ({large:3,medium:2,small:1}[b.sz]||0) - ({large:3,medium:2,small:1}[a.sz]||0));
+  if (sv === 'rolling') res.sort((a,b) => (a.dl==='Rolling'?0:1) - (b.dl==='Rolling'?0:1));
+  return res;
+}
+
+// ── Badge helpers ────────────────────────────────────────────────────────────
+function typeBadge(type) {
+  const t = TS[type] || TS["Private Foundation"];
+  return `<span class="type-badge" style="background:${t.bg};color:${t.tx};border-color:${t.bd}">${type}</span>`;
+}
+
+function dlClass(dl) { return dl === 'Rolling' ? 'rolling' : 'other'; }
+function dlPrefix(dl) { return dl === 'Rolling' ? '● ' : ''; }
+
+// ── Card HTML ────────────────────────────────────────────────────────────────
+function cardHTML(g) {
+  const reg3 = (g.reg||[]).slice(0,3).map(r => `<span class="r-tag">${r}</span>`).join('');
+  const regMore = g.reg && g.reg.length > 3 ? `<span style="font-size:10px;color:var(--dim);padding:2px 4px">+${g.reg.length-3}</span>` : '';
+  const fc2 = (g.fc||[]).slice(0,2).map(f => `<span class="f-tag">${f}</span>`).join('');
+  return `
+<div class="card" onclick="showDetail(${g.id})">
+  <div class="card-header">
+    <div>
+      <div class="card-title">${g.name}</div>
+      <div class="card-ac">${g.ac}</div>
+    </div>
+    ${typeBadge(g.type)}
+  </div>
+  <div class="funding-row">
+    <span class="funding-amount">${g.fd}</span>
+    <span class="deadline ${dlClass(g.dl)}">${dlPrefix(g.dl)}${g.dl}</span>
+  </div>
+  <div class="tags-row">${reg3}${regMore}</div>
+  <p class="card-desc">${g.desc}</p>
+  <div class="card-footer">
+    <div class="tags-row">${fc2}</div>
+    <span class="details-link">Details →</span>
+  </div>
+</div>`;
+}
+
+// ── Detail view ──────────────────────────────────────────────────────────────
+function showDetail(id) {
+  s.sel = G.find(g => g.id === id);
+  if (!s.sel) return;
+  const g = s.sel;
+  const d = DS[g.df] || DS.Medium;
+  const dc = g.dl === 'Rolling' ? 'var(--succ-tx)' : 'var(--text)';
+  const allReg = (g.reg||[]).map(r => `<span class="r-tag">${r}</span>`).join('');
+  const allOt  = (g.ot||[]).map(o => `<span class="r-tag">${o}</span>`).join('');
+  const allFc  = (g.fc||[]).map(f => `<span class="r-tag">${f}</span>`).join('');
+  const hlItems = (g.hl||[]).map(h => `<li>${h}</li>`).join('');
+
+  document.getElementById('cgrid').style.display = 'none';
+  const dv = document.getElementById('detail-view');
+  dv.style.display = 'block';
+  dv.innerHTML = `
+<button class="back-btn" onclick="closeDetail()">← Back to all funders</button>
+<div class="detail-card">
+  <div class="detail-header">
+    <div>
+      <h1 class="detail-title">${g.name}</h1>
+      <div class="detail-ac">${g.ac}</div>
+    </div>
+    ${typeBadge(g.type)}
+  </div>
+  <div class="detail-metrics">
+    <div class="metric funding">
+      <div class="metric-label">FUNDING RANGE</div>
+      <div class="metric-value">${g.fd}</div>
+    </div>
+    <div class="metric deadline-m">
+      <div class="metric-label">DEADLINE</div>
+      <div class="metric-value" style="color:${dc}">${g.dl}</div>
+    </div>
+  </div>
+  <p class="detail-desc">${g.desc}</p>
+  <div class="detail-grid">
+    <div class="detail-section">
+      <div class="detail-section-label">REGIONS COVERED</div>
+      <div class="tags-row">${allReg}</div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-label">OUTLET TYPES</div>
+      <div class="tags-row">${allOt}</div>
+    </div>
+  </div>
+  <div class="detail-section" style="margin-bottom:1.5rem">
+    <div class="detail-section-label">FOCUS AREAS</div>
+    <div class="tags-row">${allFc}</div>
+  </div>
+  <div class="detail-section" style="margin-bottom:1.5rem">
+    <div class="detail-section-label">KEY NOTES</div>
+    <ul class="notes-list">${hlItems}</ul>
+  </div>
+  <div class="detail-footer">
+    <div class="difficulty-row">
+      <span class="difficulty-label">Application difficulty:</span>
+      <span class="difficulty-badge" style="background:${d.bg};color:${d.tx}">${g.df}</span>
+    </div>
+    <a class="visit-link" href="${g.url}" target="_blank" rel="noopener">Visit website →</a>
+  </div>
+</div>`;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function closeDetail() {
+  s.sel = null;
+  document.getElementById('detail-view').style.display = 'none';
+  document.getElementById('cgrid').style.display = 'grid';
+}
+
+// ── Clear all ────────────────────────────────────────────────────────────────
+function clearAll() {
+  s.search = ""; s.regs.clear(); s.types.clear(); s.sizes.clear();
+  document.getElementById('srch').value = "";
+  render();
+}
+
+// ── Main render ──────────────────────────────────────────────────────────────
+function render() {
+  if (s.sel) { s.sel = null; document.getElementById('detail-view').style.display = 'none'; document.getElementById('cgrid').style.display = 'grid'; }
+  s.search = document.getElementById('srch').value;
+
+  chips('rchips', REGS, s.regs);
+  chips('tchips', TYPES, s.types);
+  chips('schips', SZOPS, s.sizes);
+
+  const res = getFiltered();
+  const has = s.search || s.regs.size || s.types.size || s.sizes.size;
+  document.getElementById('clbl').textContent = has ? `${res.length} of ${G.length} funders` : `${G.length} funders`;
+  document.getElementById('cbtn').style.display = has ? 'inline' : 'none';
+  document.getElementById('cgrid').innerHTML = res.length
+    ? res.map(cardHTML).join('')
+    : `<div class="empty"><p>No funders match your current filters.</p><button onclick="clearAll()">Clear all filters</button></div>`;
+}
+
+document.getElementById('srch').addEventListener('input', render);
+document.getElementById('srt').addEventListener('change', render);
+</script>
+
+</body>
+</html>

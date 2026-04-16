@@ -1,0 +1,38 @@
+name: Update grants database
+
+on:
+  schedule:
+    - cron: '0 9 1 * *'   # 1st of every month at 09:00 UTC
+  workflow_dispatch:        # also triggerable manually from GitHub UI
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install anthropic
+
+      - name: Run grant updater
+        run: python scripts/update_grants.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Commit updated grants.json
+        run: |
+          git config --global user.name  "Jnomics Grant Bot"
+          git config --global user.email "grants-bot@jnomics.media"
+          git add grants.json
+          git diff --staged --quiet || git commit -m "chore: update grants database $(date +'%Y-%m-%d')"
+          git push
